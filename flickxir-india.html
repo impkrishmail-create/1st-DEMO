@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlickXir India - Your Trusted Medical Partner</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #343a40;
+            background-color: #f8f9fa;
+        }
+
+        /* Color Palette */
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0f766e;
+            --accent-color: #ea580c;
+            --light-bg: #f8fafc;
+            --white-color: #ffffff;
+            --dark-text: #1f2937;
+            --medical-blue: #0891b2;
+            --trust-green: #10b981;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--white-color);
+            color: var(--dark-text);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto 1fr; /* logo natural width, actions fill rest */
+            grid-auto-flow: row;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 1rem; }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            white-space: nowrap; /* Prevent wrapping on smaller screens */
+        }
+
+        /* Stretch actions to fill remaining header width */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Pushes the group of items to the right */
+            gap: 1rem;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
+
+        .location-container a {
+            color: var(--medical-blue);
+            font-weight: bold;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        /* New Header Search Bar Styles */
+        .header-search-container {
+            display: none; /* Hidden by default */
+            position: relative;
+            flex-grow: 1; /* Allows it to take up space */
+            margin: 0 2rem;
+            max-width: 500px;
+        }
+
+        .header.search-active .header-search-container {
+            display: block; /* Show it when header is active */
+        }
+
+        .header-search-bar {
+            width: 100%;
+            padding: 0.6rem 2.5rem 0.6rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            outline: none;
+            color: var(--dark-text);
+            transition: all 0.2s ease;
+            /* Make input transparent for custom placeholder */
+            background: transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-search-bar:focus {
+            background: var(--white-color);
+            border-color: var(--medical-blue);
+        }
+
+        .header-search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            color: var(--medical-blue);
+            border: none;
+            padding: 0.4rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* Hide custom placeholder in header when user starts typing */
+        .header-search-bar:not(:placeholder-shown) ~ .custom-placeholder {
+            display: none;
+        }
+
+        /* Styles for the smaller placeholder in the header */
+        .header-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            z-index: 1;
+            color: #757575;
+            font-size: 0.9rem; /* Smaller font for header */
+            pointer-events: none;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent; /* Blends with header */
+            color: var(--dark-text);
+            border: none; /* Removed border */
+            padding: 0.6rem 1rem;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            box-shadow: none; /* Removed shadow */
+            white-space: nowrap;
+        }
+
+        .header-btn:hover { background: #f8fafc; color: var(--medical-blue); } /* Subtle hover effect */
+
+        .btn-icon { font-size: 1.1rem; line-height: 1; }
+
+        /* unify variants to white */
+        .btn-login, .btn-donate, .btn-cart { background: var(--white-color); }
+
+
+
+        /* Main Content */
+        .main-content {
+            margin-top: 85px;
+            min-height: calc(100vh - 85px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--white-color);
+            padding: 1.25rem 0; /* shorter hero */
+            text-align: center;
+            color: var(--dark-text);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .hero-content h1 {
+            font-size: 1.25rem; /* smaller title */
+            margin-bottom: 0.4rem; /* closer to search */
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 0.95rem; /* smaller subtext */
+            margin-bottom: 0.9rem; /* closer to search */
+            opacity: 0.9;
+        }
+
+        .hero-search-container {
+            position: relative;
+            max-width: 520px;
+            margin: 0 auto 0.6rem; /* tighter below search */
+            transition: opacity 0.3s, visibility 0.3s;
+            background: var(--white-color);
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .hero-search-container:focus-within {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* When search is active in header, fade out the hero search */
+        .header.search-active + .main-content .hero-section .hero-search-container {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Hide custom placeholder when user starts typing */
+        .hero-search-bar:not(:placeholder-shown) ~ .custom-placeholder {
+            display: none;
+        }
+
+        .header.search-active + .main-content .hero-section .hero-prescription {
+            opacity: 0;
+        }
+
+        .hero-search-bar {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            font-size: 1.1rem;
+            outline: none;
+            color: var(--dark-text);
+            /* Make input transparent to see custom placeholder underneath */
+            background: transparent;
+            border: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .custom-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 1.5rem;
+            transform: translateY(-50%);
+            z-index: 1;
+            color: #757575;
+            font-size: 1.1rem;
+            pointer-events: none;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .dynamic-text-wrapper {
+            height: 1.2em;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: baseline; /* Fixes vertical alignment */
+        }
+
+        .dynamic-text {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: translateY(0);
+        }
+
+        .dynamic-text.exit {
+            transform: translateY(-110%);
+        }
+
+        .hero-search-bar:focus {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--medical-blue); 
+            color: var(--white-color);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s ease;
+            z-index: 3;
+        }
+
+        .hero-search-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .hero-prescription {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-size: 0.9rem; /* smaller */
+            transition: opacity 0.3s;
+        }
+
+        .hero-upload-link {
+            color: var(--medical-blue);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--medical-blue);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-upload-link:hover {
+            background: var(--medical-blue);
+            color: var(--white-color);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            background: var(--white-color);
+            padding: 2rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+
+        .category-shortcuts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .category-item {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 15px;
+            background: var(--white-color);
+            box-shadow: none; /* Outline is not visible by default */
+            border: 1px solid transparent; /* Prevents layout shift on hover */
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12); /* Outline becomes visible on hover */
+            border-color: #e5e7eb; /* A subtle border also appears for definition */
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .category-offer {
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Promotional Banners */
+        .promo-banners {
+            padding: 3rem 0;
+            background: #f8fafc;
+        }
+
+        .banner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .promo-banner {
+            background: var(--white-color);
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .lab-test-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0891b2 100%);
+            color: var(--white-color);
+        }
+
+        .sunscreen-banner {
+            background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+            color: var(--white-color);
+        }
+
+        .supplement-banner {
+            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+            color: var(--white-color);
+        }
+
+        .banner-content {
+            flex: 1;
+        }
+
+        .banner-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .banner-content p {
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .banner-offer {
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .banner-btn {
+            background: var(--white-color);
+            color: var(--dark-text);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .banner-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: var(--white-color);
+        }
+
+        .banner-image {
+            font-size: 3rem;
+            margin-left: 1rem;
+        }
+
+
+
+        /* Product Sections */
+        .product-section {
+            padding: 4rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark-text);
+            margin-bottom: 0;
+        }
+
+        .view-all-btn {
+            background-color: var(--medical-blue);
+            color: var(--white-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .view-all-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .product-scroll-container {
+            position: relative;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 2rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 1rem;
+        }
+
+        .product-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-card {
+            background: var(--white-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            transform: translateY(30px);
+            flex: 0 0 240px;
+            scroll-snap-align: start;
+        }
+
+        .product-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--medical-blue), var(--secondary-color));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-color);
+            font-size: 2.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            background: var(--medical-blue);
+            color: var(--white-color);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .add-to-cart:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.8rem;
+            color: var(--dark-text);
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: all 0.2s ease;
+        }
+
+        .scroll-btn:hover {
+            background-color: var(--white-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .scroll-btn.prev-btn {
+            left: -20px;
+        }
+
+        .scroll-btn.next-btn {
+            right: -20px;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: #f0f9ff;
+            padding: 4rem 2rem;
+            margin: 2rem 0;
+        }
+
+        .trust-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white-color);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .trust-item.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .trust-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .trust-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--medical-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--medical-blue);
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--white-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 2rem;
+            text-align: center;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom strong {
+            color: var(--white-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+            
+
+            
+            .hero-content h1 { font-size: 1.1rem; }
+            .hero-content p { font-size: 0.9rem; margin-bottom: 0.7rem; }
+            
+            .product-card {
+                flex: 0 0 200px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .scroll-btn {
+                display: none;
+            }
+
+            /* Hide sticky search on mobile to prevent clutter */
+            .header.search-active .header-search-container {
+                display: none;
+            }
+
+            .category-shortcuts {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+
+            .category-item {
+                padding: 0.8rem;
+            }
+
+            .category-icon {
+                font-size: 2rem;
+            }
+
+            .category-name {
+                font-size: 0.8rem;
+            }
+
+            .banner-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .promo-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            .banner-image {
+                margin: 1rem 0 0 0;
+                font-size: 2.5rem;
+            }
+
+            .main-search-bar {
+                font-size: 1rem;
+                padding: 0.8rem 2.5rem 0.8rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 1rem; }
+            .hero-search-bar { font-size: 0.95rem; padding: 0.75rem 2.3rem 0.75rem 1rem; }
+            
+            .category-shortcuts {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .category-icon {
+                font-size: 1.8rem;
+            }
+
+            .category-name {
+                font-size: 0.75rem;
+            }
+
+            .category-offer {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">FlickXir</div>
+                <div class="location-container">📍 Greater Noida, UP <a href="#" onclick="changeLocation()">Change</a></div>
+            </div>
+            
+
+            
+            <div class="user-actions">
+                <div class="header-search-container">
+                    <input type="text" class="header-search-bar" placeholder=" ">
+                    <div class="custom-placeholder header-placeholder">
+                        <span class="static-text">Search for&nbsp;</span>
+                        <div class="dynamic-text-wrapper">
+                            <span class="dynamic-text">medicines</span>
+                        </div>
+                    </div>
+                    <button class="header-search-btn">🔍</button>
+                </div>
+                <button class="header-btn btn-login"><span class="btn-icon">👋</span><span class="btn-text">Hello, Log in</span></button>
+                <button class="header-btn btn-donate"><span class="btn-icon">💝</span><span class="btn-text">Donate here</span></button>
+                <button class="header-btn btn-cart"><span class="btn-icon">🛒</span><span class="btn-text">Cart</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>What are you looking for?</h1>
+                    <p>Find medicines, lab tests, and more</p>
+                    
+                    <!-- Search Bar -->
+                    <div class="hero-search-container">
+                        <input type="text" class="hero-search-bar" placeholder=" "> <!-- Placeholder has a space to enable :placeholder-shown trick -->
+                        <div class="custom-placeholder">
+                            <span class="static-text">Search for&nbsp;</span>
+                            <div class="dynamic-text-wrapper">
+                                <span class="dynamic-text">medicines</span>
+                            </div>
+                        </div>
+                        <button class="hero-search-btn">🔍</button>
+                    </div>
+                    
+                    <!-- Prescription Upload -->
+                    <div class="hero-prescription">
+                        <span>Order with prescription.</span>
+                        <a href="#" class="hero-upload-link">UPLOAD NOW ></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotional Banners -->
+        <section class="promo-banners">
+            <div class="container">
+                <div class="banner-grid">
+                    <div class="promo-banner lab-test-banner">
+                        <div class="banner-content">
+                            <h3>Buy 1 Get 1 FREE</h3>
+                            <p>on Comprehensive full body checkup with Vitamin D & B12</p>
+                            <div class="banner-offer">Extra 20% Plus FlickXir Credits</div>
+                            <button class="banner-btn">BOGO Book Now</button>
+                        </div>
+                        <div class="banner-image">🩸</div>
+                    </div>
+                    
+                    <div class="promo-banner sunscreen-banner">
+                        <div class="banner-content">
+                            <h3>Glenmark Lightweight Sunscreen</h3>
+                            <p>Your summer skin's best defence</p>
+                            <div class="banner-offer">Get Extra 5% Plus FlickXir Credits</div>
+                            <button class="banner-btn">BUY NOW</button>
+                        </div>
+                        <div class="banner-image">🧴</div>
+                    </div>
+                    
+                    <div class="promo-banner supplement-banner">
+                        <div class="banner-content">
+                            <h3>Prohance</h3>
+                            <p>Backed by science. Trusted by doctors.</p>
+                            <button class="banner-btn whatsapp-btn">ORDER ON WHATSAPP</button>
+                        </div>
+                        <div class="banner-image">💊</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section">
+            <div class="container">
+                <!-- Category Shortcuts -->
+                <div class="category-shortcuts">
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="https://assets.pharmeasy.in/apothecary/images/medicine_ff.webp?dim=256x0" alt="Medicine" style="width: 150px; height: 100px;">
+                        </div>
+                        <div class="category-name">Medicine</div>
+                        <div class="category-offer">SAVE 23%</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="https://assets.pharmeasy.in/web-assets/images/icon_doc_consult_tile.webp?dim=256x0:" alt="Doctor Consult" style="width: 150px; height: 100px;">
+                        </div>
+                        <div class="category-name">Doctor Consult</div>
+                        <div class="category-offer"></div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="https://assets.pharmeasy.in/apothecary/images/healthcare_ff.webp?dim=256x0" alt="Lab Tests" style="width: 150px; height: 100px;">
+                        </div>
+                        <div class="category-name">Healthcare</div>
+                        <div class="category-offer">UPTO 60% OFF</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="https://assets.pharmeasy.in/apothecary/images/offers_ff.webp?dim=256x0" alt="Offers" style="width: 150px; height: 100px;">
+                        </div>
+                        <div class="category-name">Offers</div>
+                        <div class="category-offer"></div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="https://assets.pharmeasy.in/apothecary/images/value_store.png?dim=256x0" alt="Value Store" style="width: 150px; height: 100px;">
+                        </div>
+                        <div class="category-name">Value Store</div>
+                        <div class="category-offer">UPTO 50% OFF</div>
+                    </div>
+                </div>
+                
+                <!-- Diseases Section -->
+                <div class="section-header">
+                    <h2 class="section-title">Diseases</h2>
+                </div>
+                <div class="category-shortcuts">
+                    <div class="category-item">
+                        <div class="category-icon">❤️</div>
+                        <div class="category-name">Cardiovascular</div>
+                        <div class="category-offer">HEART HEALTH</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🩸</div>
+                        <div class="category-name">Diabetes</div>
+                        <div class="category-offer">BLOOD SUGAR</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🫁</div>
+                        <div class="category-name">Respiratory</div>
+                        <div class="category-offer">LUNG CARE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Product Sections -->
+        <section class="product-section">
+            <div class="section-header">
+                <h2 class="section-title">Essential Medicines</h2>
+                <a href="#" class="view-all-btn">View All</a>
+            </div>
+            <div class="product-scroll-container">
+                <button class="scroll-btn prev-btn">‹</button>
+                <div class="product-grid">
+                    <div class="product-card"> <div class="product-image">💊</div> <div class="product-name">Paracetamol 500mg</div> <div class="product-price">₹45</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🌿</div> <div class="product-name">Herbal Cough Syrup</div> <div class="product-price">₹120</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🩹</div> <div class="product-name">Antiseptic Cream</div> <div class="product-price">₹80</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">💨</div> <div class="product-name">Asthma Inhaler</div> <div class="product-price">₹189</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">☀️</div> <div class="product-name">Vitamin D3 Tablets</div> <div class="product-price">₹299</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">💊</div> <div class="product-name">Ibuprofen 400mg</div> <div class="product-price">₹60</div> <button class="add-to-cart">Add to Cart</button> </div>
+                </div>
+                <button class="scroll-btn next-btn">›</button>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <div class="section-header">
+                <h2 class="section-title">Medical Equipment</h2>
+                 <a href="#" class="view-all-btn">View All</a>
+            </div>
+            <div class="product-scroll-container">
+                <button class="scroll-btn prev-btn">‹</button>
+                <div class="product-grid">
+                    <div class="product-card"> <div class="product-image">🩺</div> <div class="product-name">Blood Pressure Monitor</div> <div class="product-price">₹1,299</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🌡️</div> <div class="product-name">Digital Thermometer</div> <div class="product-price">₹399</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🔬</div> <div class="product-name">Glucometer Kit</div> <div class="product-price">₹1,199</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">💨</div> <div class="product-name">Nebulizer Machine</div> <div class="product-price">₹1,799</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🦽</div> <div class="product-name">Foldable Wheelchair</div> <div class="product-price">₹8,999</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">❤️</div> <div class="product-name">Pulse Oximeter</div> <div class="product-price">₹1,500</div> <button class="add-to-cart">Add to Cart</button> </div>
+                </div>
+                <button class="scroll-btn next-btn">›</button>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <div class="section-header">
+                <h2 class="section-title">Health Supplements</h2>
+                 <a href="#" class="view-all-btn">View All</a>
+            </div>
+            <div class="product-scroll-container">
+                <button class="scroll-btn prev-btn">‹</button>
+                <div class="product-grid">
+                    <div class="product-card"> <div class="product-image">💪</div> <div class="product-name">Multivitamin Capsules</div> <div class="product-price">₹449</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🐟</div> <div class="product-name">Omega-3 Fish Oil</div> <div class="product-price">₹599</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🥤</div> <div class="product-name">Protein Powder</div> <div class="product-price">₹1,999</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🦴</div> <div class="product-name">Calcium Tablets</div> <div class="product-price">₹299</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🍃</div> <div class="product-name">Ashwagandha Capsules</div> <div class="product-price">₹349</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🌿</div> <div class="product-name">Ginseng Extract</div> <div class="product-price">₹550</div> <button class="add-to-cart">Add to Cart</button> </div>
+                </div>
+                <button class="scroll-btn next-btn">›</button>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <div class="section-header">
+                <h2 class="section-title">Personal Care</h2>
+                 <a href="#" class="view-all-btn">View All</a>
+            </div>
+            <div class="product-scroll-container">
+                <button class="scroll-btn prev-btn">‹</button>
+                <div class="product-grid">
+                    <div class="product-card"> <div class="product-image">🧴</div> <div class="product-name">Hand Sanitizer</div> <div class="product-price">₹89</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">😷</div> <div class="product-name">N95 Masks (Pack of 10)</div> <div class="product-price">₹299</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🧼</div> <div class="product-name">Antiseptic Liquid</div> <div class="product-price">₹149</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🩹</div> <div class="product-name">First Aid Kit</div> <div class="product-price">₹599</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🧴</div> <div class="product-name">Moisturizing Lotion</div> <div class="product-price">₹249</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🪥</div> <div class="product-name">Electric Toothbrush</div> <div class="product-price">₹1,200</div> <button class="add-to-cart">Add to Cart</button> </div>
+                </div>
+                <button class="scroll-btn next-btn">›</button>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <div class="section-header">
+                <h2 class="section-title">Specialized Care</h2>
+                 <a href="#" class="view-all-btn">View All</a>
+            </div>
+            <div class="product-scroll-container">
+                <button class="scroll-btn prev-btn">‹</button>
+                <div class="product-grid">
+                    <div class="product-card"> <div class="product-image">❤️</div> <div class="product-name">Heart Care Medicine</div> <div class="product-price">₹799</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🧠</div> <div class="product-name">Brain Health Supplements</div> <div class="product-price">₹999</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">👁️</div> <div class="product-name">Eye Care Drops</div> <div class="product-price">₹299</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">👶</div> <div class="product-name">Baby Care Products</div> <div class="product-price">₹399</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">🩻</div> <div class="product-name">Joint Support Tablets</div> <div class="product-price">₹699</div> <button class="add-to-cart">Add to Cart</button> </div>
+                    <div class="product-card"> <div class="product-image">👩</div> <div class="product-name">Women's Health Tonic</div> <div class="product-price">₹450</div> <button class="add-to-cart">Add to Cart</button> </div>
+                </div>
+                <button class="scroll-btn next-btn">›</button>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="trust-section">
+            <div class="trust-container">
+                <div class="section-header" style="justify-content: center;">
+                    <h2 class="section-title">Why Trust FlickXir India?</h2>
+                </div>
+                <div class="trust-grid">
+                    <div class="trust-item"> <div class="trust-icon">✅</div> <h3>100% Genuine Products</h3> <p>All items are sourced directly from authorized manufacturers and verified for authenticity.</p> </div>
+                    <div class="trust-item"> <div class="trust-icon">🚚</div> <h3>Fast & Secure Delivery</h3> <p>Temperature-controlled delivery ensuring medicines reach you in perfect condition, quickly.</p> </div>
+                    <div class="trust-item"> <div class="trust-icon">👨‍⚕️</div> <h3>Expert Medical Guidance</h3> <p>Our team of qualified pharmacists and medical professionals provide consultation and support.</p> </div>
+                    <div class="trust-item"> <div class="trust-icon">🔒</div> <h3>Data Security & Privacy</h3> <p>Your personal and medical information is protected with advanced encryption protocols.</p> </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Care</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Details</h3>
+                    <ul>
+                        <li><a href="mailto:support@flickxirindia.com">📧 support@Flickxirindia.com</a></li>
+                        <li><a href="tel:+919876543210">📞 +91-9876543210</a></li>
+                        <li><a href="#">📍 Greater Noida, Uttar Pradesh, India</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlickXir India. All Rights Reserved.</p>
+                <p><strong>Disclaimer:</strong> This website is for informational purposes only. Please consult a healthcare professional before using any medication.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        // --- Animate Elements on Scroll ---
+        const scrollElements = document.querySelectorAll('.product-card, .trust-item');
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend);
+        };
+        const displayScrollElement = (element) => { element.classList.add('fade-in'); };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        handleScrollAnimation(); // Initial check on page load
+
+        // --- Other Interactive Functions ---
+        function changeLocation() {
+            // This is a placeholder. In a real app, you'd open a modal or new page.
+            alert("This would open a modal to enter your precise delivery address.");
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('.header');
+            const heroSearchContainer = document.querySelector('.hero-search-container');
+
+            if (header && heroSearchContainer) {
+                const headerHeight = header.offsetHeight;
+
+                const handleStickySearch = () => {
+                    const searchRect = heroSearchContainer.getBoundingClientRect();
+                    // When the top of the hero search container goes above the bottom of the header
+                    if (searchRect.top < headerHeight) {
+                        header.classList.add('search-active');
+                    } else {
+                        header.classList.remove('search-active');
+                    }
+                };
+                window.addEventListener('scroll', handleStickySearch);
+            }
+
+            // --- Animated Placeholder for Hero Search ---
+            const searchTerms = ["medicines", "shampoo", "health drinks", "vitamins"];
+            let termIndex = 0;
+            const dynamicTextElements = document.querySelectorAll('.dynamic-text');
+
+            if (dynamicTextElements.length > 0) {
+                const animationDuration = 400; // Must match CSS transition duration
+
+                const changeSearchTerm = () => {
+                    // 1. Trigger the "exit" animation for all elements
+                    dynamicTextElements.forEach(el => el.classList.add('exit'));
+
+                    // 2. After the exit animation, update text and trigger the "enter" animation
+                    setTimeout(() => {
+                        termIndex = (termIndex + 1) % searchTerms.length;
+                        dynamicTextElements.forEach(el => {
+                            el.textContent = searchTerms[termIndex];
+                            el.style.transition = 'none';
+                            el.style.transform = 'translateY(100%)';
+                            el.offsetHeight; // Force browser to apply styles
+                            el.style.transition = `transform ${animationDuration/1000}s cubic-bezier(0.25, 1, 0.5, 1)`;
+                            el.classList.remove('exit');
+                            // FIX: By removing the inline transform, the element animates
+                            // back to the default state defined in the CSS class.
+                            el.style.transform = '';
+                        });
+                    }, animationDuration);
+                };
+                setInterval(changeSearchTerm, 3000); // Start the animation cycle
+            }
+
+            // --- Product Scroll Functionality ---
+            document.querySelectorAll('.product-scroll-container').forEach(container => {
+                const grid = container.querySelector('.product-grid');
+                const prevBtn = container.querySelector('.prev-btn');
+                const nextBtn = container.querySelector('.next-btn');
+
+                if (prevBtn && nextBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        const scrollAmount = grid.querySelector('.product-card').offsetWidth + 32; // Card width + 2rem gap
+                        grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                    });
+            
+                    nextBtn.addEventListener('click', () => {
+                        const scrollAmount = grid.querySelector('.product-card').offsetWidth + 32;
+                        grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                    });
+                }
+            });
+
+            // Add to Cart Animation
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const originalText = this.textContent;
+                    this.textContent = 'Added!';
+                    this.style.background = '#0f766e'; // Secondary color on click
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = '#0891b2';
+                    }, 1500);
+                });
+            });
+
+            // CTA Button Scroll
+             document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelector('.product-section').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
